@@ -1,0 +1,67 @@
+1. Navigate to https://www.globalsqa.com/demo-site/draganddrop/
+Dragndrop the images from "Photo Manager" to "Trash" also include a logic in ur script to ensure that the dropped item added to the trash.
+
+Output:
+package webpractice;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class DragDropAssign {
+
+	public static void main(String[] args) throws InterruptedException {
+
+		WebDriver driver = new ChromeDriver();
+		driver.get("https://www.globalsqa.com/demo-site/draganddrop/");
+		driver.manage().window().maximize();
+		Thread.sleep(2000);
+
+		// Switch to iframe
+		WebElement frame = driver.findElement(By.cssSelector(".demo-frame"));
+		driver.switchTo().frame(frame);
+
+		// Locate image
+		WebElement image = driver.findElement(By.xpath("//img[@alt='The peaks of High Tatras']"));
+
+		// Locate trash
+		WebElement trash = driver.findElement(By.id("trash"));
+
+		// Drag and drop
+		Actions mouseaction = new Actions(driver);
+		mouseaction.dragAndDrop(image, trash).perform();
+
+	}
+}
+
+2. 2. Navigate to https://www.globalsqa.com/
+    Mouse hover on "Free EBooks" and then select "Free Machine Learning Ebooks"
+
+
+package webpractice;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class MousehoverAssign {
+
+	public static void main(String[] args) throws InterruptedException {
+		
+		WebDriver driver = new ChromeDriver();
+		driver.get("https://www.globalsqa.com/");
+		driver.manage().window().maximize();
+		Thread.sleep(2000);
+		
+		Actions mouseaction = new Actions(driver);
+		WebElement hover = driver.findElement(By.id("menu-item-7128"));
+		mouseaction.moveToElement(hover);
+		System.out.println(hover.getText());
+	}
+
+}
+
